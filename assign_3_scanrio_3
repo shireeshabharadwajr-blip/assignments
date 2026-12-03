@@ -1,0 +1,59 @@
+def calculate_interest(metal=None, purity=None, amount=None, tenure=None):
+  try:
+    # 4. Handle missing function arguments using TypeError
+    if metal is None or purity is None or amount is None or tenure is None:
+      raise TypeError(
+          "Missing one or more required arguments (metal, purity, amount, tenure)."
+      )
+
+    metal_lower = metal.strip().lower()
+    interest_rate = 0.0
+
+    # 5. Handle invalid metal types or unsupported purity values using ValueError
+    if metal_lower == "gold":
+      if purity in [18, 22, 24] or purity in ["18K", "22K", "24K", "18", "22", "24"]:
+        interest_rate = 10.0 if str(purity).startswith("24") else 12.0
+      else:
+        raise ValueError("Unsupported purity for Gold. Valid options: 18K, 22K, 24K.")
+    elif metal_lower == "silver":
+      if purity in [925, 950, 999] or str(purity) in ["925", "950", "999"]:
+        interest_rate = 14.0
+      else:
+        raise ValueError("Unsupported purity for Silver. Valid options: 925, 950, 999.")
+    elif metal_lower == "platinum":
+      if purity in [900, 950, 999] or str(purity) in ["900", "950", "999"]:
+        interest_rate = 11.0
+      else:
+        raise ValueError("Unsupported purity for Platinum. Valid options: 900, 950, 999.")
+    else:
+      raise ValueError("Invalid metal type. Choose Gold, Silver, or Platinum.")
+
+  except TypeError as te:
+    print(f"TypeError caught: {te}")
+  except ValueError as ve:
+    print(f"ValueError caught: {ve}")
+  else:
+    # 3. Calculates the interest if no exceptions occur
+    interest = (amount * interest_rate * tenure) / 100
+    print(
+        f"Success! Calculated Interest for {metal} ({purity}): ${interest:.2f}"
+    )
+  finally:
+    # 6. Uses try, except, else, and finally blocks appropriately
+    print("Loan calculation execution finished.\n")
+
+
+if __name__ == "__main__":
+  # Testing sample cases
+  print("--- Testing Missing Argument Cases ---")
+  calculate_interest()                               # Missing metal
+  calculate_interest("gold")                         # Missing purity
+  calculate_interest("gold", 22)                     # Missing amount
+  calculate_interest("gold", 22, 500000)             # Missing tenure
+  calculate_interest("silver")                       # Missing multiple arguments
+  calculate_interest("diamond", 999, 100000, 2)      # Invalid metal
+  calculate_interest("gold", 15, 100000, 2)          # Invalid purity
+  calculate_interest("gold", 24, 100000, 2)         # Valid case
+  calculate_interest("silver", 925, 200000, 3)      # Valid case
+  calculate_interest("platinum", 950, 150000, 1)   # Valid case
+  

@@ -1,0 +1,125 @@
+file =open('student.txt','w')
+file.write('Student Name: Mohit\n')
+file.write('Student Name: Rahul\n')
+file.write('Student Name: govind\n')
+file.close()
+print("student details saved successfully")
+
+student=["Student Name: vijay\n","Student Name: ramesh\n","student Name: suresh\n"]
+file=open('student.txt','w')
+file.writelines(student)
+file.close()
+
+file=open('student.txt','a')
+file.write('Student Name: Ram\n')
+file.close()
+
+file=open('student.txt','r')
+content=file.read()
+print(content)
+file.close()
+
+file=open('student.txt','r')
+content=file.read(20)
+print(content)
+file.close()
+
+file=open('student.txt','r')
+content=file.readlines()
+print(content)
+file.close()
+
+#Read file line by line using a for loop
+
+file = open('student.txt', 'r')
+for line in file:
+    print(line.strip())
+file.close()
+
+# 1. Read and Write mode ('r+') 
+file = open('student.txt', 'r+')
+print("Original Content:")
+print(file.read())
+
+# Write new data (overwrites from current cursor position)
+file.write('Student Name: Priya\n')
+file.close()
+
+# 2. Write and Read mode ('w+') - Clears/creates the file. Allows both writing and reading.
+file = open('student.txt', 'w+')
+file.write('Student Name: Vikram\n')
+
+#Move cursor back to the start to read the written content
+file.seek(0)
+print("Reading w+ content:")
+print(file.read())
+file.close()
+
+# 3. Append and Read mode ('a+') - Writes always go to the end, but allows reading.
+file = open('student.txt', 'a+')
+file.write('Student Name: Anjali\n')
+
+# Move cursor back to the start to read the entire file
+file.seek(0)
+print("Reading a+ content:")
+print(file.read())
+file.close()
+
+file=write('student.txt','')
+# Read file line by line using a while loop and readline()
+file = open('student.txt', 'r')
+while True:
+    line = file.readline()
+    if not line:
+        break
+    print(line.strip())
+file.close()
+
+# Read file with line numbers using enumerate inside a loop
+file = open('student.txt', 'r')
+for index, line in enumerate(file, start=1):
+    print(f"Line {index}: {line.strip()}")
+file.close()
+
+# Read file line by line using a loop over readlines()
+file = open('student.txt', 'r')
+for line in file.readlines():
+    print(line.strip())
+file.close()
+
+with open('student.txt','w') as file:
+    file.write('Student Name: Mohit\n')
+    file.write('Student Name: Rahul\n')
+    file.write('Student Name: Govind\n')
+    print("Student details saved successfully")
+print("file closed:", file.closed)
+
+with open('student.txt','r') as file:
+    content = file.read()
+    for line in content.splitlines():
+        print(line)
+    print("with splitlines() method",len(content.splitlines()))
+    print("with readlines() method",len(file.readlines()))  
+    print("number with characters",len(content))
+
+with open('student.txt','r') as file:
+    print("initial position:",file.tell())
+    print("file content:",file.read())
+    print("position after telling:",file.tell())
+
+with open('student.txt','r') as file:
+    print("initial position:",file.tell())
+    print("file content:",file.read(10))
+    print("position after telling:",file.tell())
+    file.seek(5)
+    print("position after seeking:",file.tell())
+    print(file.read(6))
+
+with open('student.txt','a') as file:
+    n=int(input("Enter the number of students you want to add: "))
+    for i in range(n):
+        name=input("Enter student name: ")
+        file.write(name+'\n')
+        print("Student details saved successfully")
+        print('file content:',file.read(40))
+

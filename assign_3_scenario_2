@@ -1,0 +1,48 @@
+import numpy as np
+
+
+def insert_sensor_reading():
+  try:
+    # 1. Create a NumPy array containing numerical sensor readings
+    readings = np.array([10, 20, 30, 40, 50])
+
+    # 2. Display the original array
+    print(f"Original Array: {readings}")
+
+    # 3. Accept insertion position and 4. new element from user
+    pos_input = input(
+        "Enter the insertion position (index): "
+    )
+    element_input = input("Enter the new integer element: ")
+
+    # 5 & 6. Check if element is a valid digit using isdigit() and raise ValueError if not
+    if not element_input.isdigit():
+      raise ValueError(
+          "Invalid input: Only integer numerical values are allowed (no decimals, characters, or text)."
+      )
+
+    new_element = int(element_input)
+
+    # 7 & 8. Check if position is valid and raise IndexError if out of bounds
+    if not pos_input.isdigit() or int(pos_input) < 0 or int(pos_input) > len(readings):
+      raise IndexError("Invalid insertion position index.")
+
+    position = int(pos_input)
+
+    # 9. Insert the valid numerical element into the NumPy array
+    updated_readings = np.insert(readings, position, new_element)
+    print(f"Updated Array: {updated_readings}")
+
+  except ValueError as ve:
+    print(f"ValueError: {ve}")
+  except IndexError as ie:
+    print(f"IndexError: {ie}")
+  except Exception as e:
+    print(f"An error occurred: {e}")
+  finally:
+    # 10. Display a completion message using the finally block
+    print("Sensor reading insertion operation completed.")
+
+
+if __name__ == "__main__":
+  insert_sensor_reading()

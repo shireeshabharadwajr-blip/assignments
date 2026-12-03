@@ -1,0 +1,84 @@
+# def switch_street_lights(ns_street, ew_street, n_s_light, e_w_light):
+#     valid_colors = {"red", "yellow", "green"}
+#     assert n_s_light in valid_colors and e_w_light in valid_colors, "Invalid color input."
+
+#     # Explicit collision check: both directions cannot be green simultaneously
+#     collision_detected = (n_s_light == "green" and e_w_light == "green")
+    
+#     # Raise assertion if collision is detected
+#     assert not collision_detected, \
+#         f"COLLISION DETECTED! Fatal safety violation: Both {ns_street} and {ew_street} are green at the same time."
+
+#     # Standard light transition logic
+#     if n_s_light == "green":
+#         e_w_light = "red"
+#     elif n_s_light == "yellow":
+#         e_w_light = "red"
+#     elif n_s_light == "red":
+#         e_w_light = "green"
+    
+#     return n_s_light, e_w_light
+
+# # Simulation execution testing normal flow and collision detection
+# if __name__ == "__main__":
+#     ns_street = "Other street"
+#     ew_street = "Main Street"
+    
+#     # 1. Normal safe operation
+#     print("--- Normal Operation Test ---")
+#     ns, ew = switch_street_lights(ns_street, ew_street, "green", "red")
+#     print(f"{ns_street}: {ns.upper()} | {ew_street}: {ew.upper()}")
+    
+#     # 2. Testing collision assertion (forcing both to green)
+#     print("\n--- Collision Assertion Test ---")
+#     try:
+#         # Intentionally passing conflicting states to trigger the assertion
+#         switch_street_lights(ns_street, ew_street, "green", "green")
+#     except AssertionError as error:
+#         print(f"Caught by assertion: {error}")
+
+def switch_street_lights(traffic_state, ns_street, ew_street, new_ns_light):
+    valid_colors = {"red", "yellow", "green"}
+    assert new_ns_light in valid_colors, f"Invalid color: {new_ns_light}"
+
+    # Pre-check safety assertion
+    assert not (traffic_state[ns_street] == "green" and traffic_state[ew_street] == "green"), \
+        f"CRITICAL FAULT: Existing collision risk between {ns_street} and {ew_street}."
+
+    # Update North/South light
+    traffic_state[ns_street] = new_ns_light
+
+    # Automatically set East/West light based on safety rules
+    if new_ns_light == "green":
+        traffic_state[ew_street] = "red"
+    elif new_ns_light == "yellow":
+        traffic_state[ew_street] = "red"
+    elif new_ns_light == "red":
+        traffic_state[ew_street] = "green"
+
+    # Post-check safety assertion to prevent dual-green collisions
+    assert not (traffic_state[ns_street] == "green" and traffic_state[ew_street] == "green"), \
+        f"SAFETY VIOLATION: Both {ns_street} and {ew_street} are green simultaneously!"
+
+    return traffic_state
+
+if __name__ == "__main__":
+    ns_street = "5th Avenue"
+    ew_street = "Main Street"
+    
+    # Store intersection states in a dictionary
+    intersection_state = {
+        ns_street: "green",
+        ew_street: "red"
+    }
+    
+    print("--- Dictionary-Based Safe Traffic Simulation ---")
+    print(f"Initial State -> {ns_street}: {intersection_state[ns_street].upper()} | {ew_street}: {intersection_state[ew_street].upper()}")
+    
+    # Phase 2: Shift North/South to Yellow
+    intersection_state = switch_street_lights(intersection_state, ns_street, ew_street, "yellow")
+    print(f"Phase 2       -> {ns_street}: {intersection_state[ns_street].upper()} | {ew_street}: {intersection_state[ew_street].upper()}")
+    
+    # Phase 3: Shift North/South to Red (East/Woven turns Green)
+    intersection_state = switch_street_lights(intersection_state, ns_street, ew_street, "red")
+    print(f"Phase 3       -> {ns_street}: {intersection_state[ns_street].upper()} | {ew_street}: {intersection_state[ew_street].upper()}")

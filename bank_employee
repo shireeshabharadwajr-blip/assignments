@@ -1,0 +1,15 @@
+print("\n--- Bank Employee Portal ---")
+employee_name = input("Enter Bank Employee Name: ")
+employee_id = input("Enter Employee ID: ")
+
+balance = 10000
+try:
+    withdrawal = float(input("Enter the amount to withdraw: "))
+    if withdrawal > balance:
+        raise ValueError("Insufficient balance for this withdrawal.")
+    balance -= withdrawal
+    print(f"\nTransaction processed by: {employee_name} (ID: {employee_id})")
+    print(f"Withdrawal successful. New balance: ${balance:.2f}")
+except ValueError as e:
+    print(f"Error: {e}")
+

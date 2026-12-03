@@ -1,0 +1,53 @@
+class InvalidMarksError(Exception):
+    """Custom exception raised when marks are outside the 0-100 range."""
+
+    pass
+
+
+def student_marks_system():
+  while True:
+    try:
+      # 1. Validate student name using assert
+      name = input("Enter student's name: ").strip()
+      assert len(name) > 0, "Student name cannot be empty."
+
+      # 2 & 3. Accept and validate marks
+      marks_input = input("Enter student's marks (0-100): ")
+      if not marks_input.replace(".", "", 1).isdigit():
+        raise ValueError("Marks must be numeric values.")
+
+      marks = float(marks_input)
+
+      # 4 & 5. Raise custom exception if marks are out of bounds
+      if marks < 0 or marks > 100:
+        raise InvalidMarksError("Marks must be between 0 and 100.")
+
+      # 6. Store valid record in file
+      with open("student records.txt", "a") as file:
+        file.write(f"Name: {name}, Marks: {marks}\n")
+      print("Record saved successfully.")
+
+    except AssertionError as ae:
+      print(f"Assertion Error: {ae}")
+    except ValueError as ve:
+      print(f"Value Error: {ve}")
+    except InvalidMarksError as ime:
+      print(f"Invalid Marks Error: {ime}")
+    except Exception as e:
+      print(f"An unexpected error occurred: {e}")
+    finally:
+      print("Record-processing operation completed for this entry.\n")
+
+    # 9. Ask whether the user wants to enter another record
+    choice = (
+        input("Do you want to enter another record? (yes/no): ")
+        .strip()
+        .lower()
+    )
+    if choice != "yes":
+      break
+
+
+if __name__ == "__main__":
+  student_marks_system()
+

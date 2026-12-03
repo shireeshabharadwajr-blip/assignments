@@ -1,0 +1,14 @@
+#mro(method resolution order)
+is a mechanism that Python uses to determine the order in which
+ base classes are searched when executing a method. 
+ It is particularly important in multiple inheritance scenarios,
+  where a class can inherit from more than one parent class.
+
+  magic method
+  __call__()
+  __init__()
+  __str__()
+  __repr__()
+  __add__()
+  __len__()
+  
